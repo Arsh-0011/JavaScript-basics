@@ -35,4 +35,4 @@ Object.isFrozen(task) // Returns true if the object is frozen.
 const user=Object.seal({name:"Arsh",age:25});
 user.name=26; 
 
-console.log(user.age);
+console.log(user.age);  // 25 

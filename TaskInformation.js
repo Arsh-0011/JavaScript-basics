@@ -261,9 +261,9 @@ class TaskManager {
     return this.#tasks.reduce(
       (acc, task) => ({
         totalTasks: acc.totalTasks + 1,
-        completedTasks: acc.completeTask + (task.completed === true ? 1 : 0),
+        completedTasks: acc.completedTasks + (task.completed === true ? 1 : 0),
         highPriorityTask:
-          acc.highPriorityTask + (task.priority === "high" ? 1 : 0),
+          acc.highPriorityTasks + (task.priority === "high" ? 1 : 0),
         overdueTasks: acc.overdueTasks + (task.daysUntilDue <= 0 ? 1 : 0),
       }),
       {

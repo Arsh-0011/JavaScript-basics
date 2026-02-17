@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; background: #f5f5f5; }
+        h1 { text-align: center; margin-bottom: 30px; color: #333; }
+        
+        /* Form */
+        #task-form { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        #task-form input, #task-form select { width: 100%; padding: 8px; margin: 8px 0; border: 1px solid #ddd; border-radius: 4px; }
+        #task-form button { width: 100%; padding: 10px; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        #task-form button:hover { background: #45a049; }
+
+        /* Stats */
+        #stats { display: flex; gap: 10px; margin-bottom: 20px; }
+        .stat-card { flex: 1; background: white; padding: 15px; border-radius: 8px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .stat-card h3 { font-size: 28px; color: #4CAF50; }
+        .stat-card p { color: #666; font-size: 14px; }
+
+        /* Filters */
+        #filters { display: flex; gap: 10px; margin-bottom: 20px; }
+        #filters button { padding: 8px 16px; border: 1px solid #ddd; border-radius: 4px; cursor: pointer; background: white; }
+        #filters button.active { background: #4CAF50; color: white; border-color: #4CAF50; }
+
+        /* Tasks */
+        .task-item { background: white; padding: 15px; border-radius: 8px; margin-bottom: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; border-left: 4px solid #ddd; }
+        .task-item.high { border-left-color: #f44336; }
+        .task-item.medium { border-left-color: #ff9800; }
+        .task-item.low { border-left-color: #4CAF50; }
+        .task-item.completed { opacity: 0.6; }
+        .task-info h3 { margin-bottom: 4px; }
+        .task-info p { color: #666; font-size: 14px; }
+        .task-actions button { margin-left: 8px; padding: 6px 12px; border: none; border-radius: 4px; cursor: pointer; }
+        .btn-complete { background: #4CAF50; color: white; }
+        .btn-delete { background: #f44336; color: white; }
+        .urgency-badge { padding: 3px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        .urgency-badge.critical { background: #ffebee; color: #c62828; }
+        .urgency-badge.urgent { background: #fff3e0; color: #e65100; }
+        .urgency-badge.normal { background: #e8f5e9; color: #2e7d32; }
+        #empty-state { text-align: center; padding: 40px; color: #999; }
+    </style>
+</head>
+<body >
+    <h1>📋 Task Manager</h1>
+
+    <!-- Add Task Form -->
+    <div id="task-form">
+        <input type="text" id="task-title" placeholder="Task title..." />
+        <select id="task-priority">
+            <option value="low">Low Priority</option>
+            <option value="medium" selected>Medium Priority</option>
+            <option value="high">High Priority</option>
+        </select>
+        <input type="number" id="task-days" placeholder="Days until due..." min="0" />
+        <button id="add-task-btn" onclick="addTask()">+ Add Task</button>
+    </div>
+
+    <!-- Stats -->
+    <div id="stats">
+        <div class="stat-card">
+            <h3 id="stat-total">0</h3>
+            <p>Total Tasks</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="stat-completed">0</h3>
+            <p>Completed</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="stat-incomplete">0</h3>
+            <p>Incomplete</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="stat-critical">0</h3>
+            <p>Critical</p>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div id="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="high">High</button>
+        <button class="filter-btn" data-filter="medium">Medium</button>
+        <button class="filter-btn" data-filter="low">Low</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+    </div>
+
+    <!-- Task List -->
+    <div id="task-list"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
